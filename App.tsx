@@ -1,17 +1,15 @@
 import { StatusBar } from "expo-status-bar";
-import { StyleSheet, Text, View } from "react-native";
-import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
-import TaskList from "./src/components/TaskList";
+import { StyleSheet, View } from "react-native";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import TaskBoard from "./src/components/TaskBoard";
 
 export default function App() {
   return (
     <SafeAreaProvider>
-      <SafeAreaView style={styles.container}>
-        <View style={{ padding: 10 }}>
-          <TaskList />
-        </View>
-        <StatusBar style="auto" />
-      </SafeAreaView>
+      <View style={styles.container}>
+        <TaskBoard />
+        <StatusBar style="light" />
+      </View>
     </SafeAreaProvider>
   );
 }
