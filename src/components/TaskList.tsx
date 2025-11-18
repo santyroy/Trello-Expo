@@ -11,13 +11,16 @@ import { useState } from "react";
 
 export default function TaskList() {
   const [tasks, setTasks] = useState([
-    { description: "First Task" },
-    { description: "Second Task" },
+    { id: "123", description: "First Task" },
+    { id: "66", description: "Second Task" },
   ]);
   const [newTask, setNewTask] = useState("");
 
   const handleCreateTask = () => {
-    setTasks((prev) => [...prev, { description: newTask }]);
+    setTasks((prev) => [
+      ...prev,
+      { id: Date.now().toString(), description: newTask },
+    ]);
     setNewTask("");
   };
 

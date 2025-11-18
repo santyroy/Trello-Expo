@@ -1,16 +1,19 @@
-import { Text, View, StyleSheet } from "react-native";
+import { Text, StyleSheet, Pressable } from "react-native";
 import { AntDesign } from "@expo/vector-icons";
+import { Link } from "expo-router";
 
 type TaskListItemProp = {
-  task: { description: string };
+  task: { id: string; description: string };
 };
 
 export default function TaskListItem({ task }: TaskListItemProp) {
   return (
-    <View style={styles.container}>
-      <Text style={styles.text}>{task.description}</Text>
-      <AntDesign name="close" size={16} color={"gray"} />
-    </View>
+    <Link href={`/${task.id}`} asChild>
+      <Pressable style={styles.container}>
+        <Text style={styles.text}>{task.description}</Text>
+        <AntDesign name="close" size={16} color={"gray"} />
+      </Pressable>
+    </Link>
   );
 }
 
