@@ -7,20 +7,20 @@ import {
   StyleSheet,
 } from "react-native";
 import TaskListItem from "./TaskListItem";
+import { Task } from "../models/Task";
 import { useState } from "react";
+import { useQuery, useRealm } from "@realm/react";
 
 export default function TaskList() {
-  const [tasks, setTasks] = useState([
-    { id: "123", description: "First Task" },
-    { id: "66", description: "Second Task" },
-  ]);
+  const realm = useRealm();
+  const tasks = useQuery(Task);
   const [newTask, setNewTask] = useState("");
 
   const handleCreateTask = () => {
-    setTasks((prev) => [
-      ...prev,
-      { id: Date.now().toString(), description: newTask },
-    ]);
+    realm.write(() => {
+      realm.create(Task, Task.generate(newTask, "123"));
+    });
+
     setNewTask("");
   };
 
@@ -33,6 +33,7 @@ export default function TaskList() {
         data={tasks}
         contentContainerStyle={{ gap: 5 }}
         renderItem={({ item }) => <TaskListItem task={item} />}
+        keyExtractor={(item) => item._id.toString()}
       />
 
       {/* New task input */}
@@ -50,6 +51,7 @@ export default function TaskList() {
 
 const styles = StyleSheet.create({
   container: {
+    flex: 1,
     backgroundColor: "#101112",
     padding: 10,
     borderRadius: 5,
